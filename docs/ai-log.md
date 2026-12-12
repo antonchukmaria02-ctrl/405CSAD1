@@ -250,3 +250,49 @@
 
 На цьому кроці створи тільки docs/architecture.md.
 ~~~~
+
+15.
+
+~~~~text
+Follow instructions in #prompt:init.prompt.md
+~~~~
+
+16.
+
+~~~~text
+Я відкрила VS Code з x64 Native Tools Command Prompt. Прочитай і виконай інструкції з .github/prompts/init.prompt.md у гілці feature/hello-world. Використай уже створені файли та повтори перевірку збірки. Відповідай українською.
+~~~~
+
+17.
+
+~~~~text
+У фінальному /check перевірка №2 дала FAIL: у трьох SKILL.md відсутні точні заголовки «Вхід» і «Вихід».
+
+У файлах .github/skills/project-scaffold/SKILL.md, .github/skills/build-and-test/SKILL.md і .github/skills/github-actions/SKILL.md оформи наявний опис входів і результатів під заголовками «## Вхід» та «## Вихід». Збережи розділи «Перевірки» й решту вимог.
+
+У навичці build-and-test також зафіксуй уже перевірене виправлення для GoogleTest під MSVC: рекомендоване налаштування спільного CRT має застосовуватися під час генерації CMakeLists.txt, до підключення GoogleTest. Звірся з правкою, яка вже спрацювала в поточному CMakeLists.txt.
+
+Зміни тільки ці три SKILL.md. Потім прочитай і виконай .github/prompts/check.prompt.md та покажи підсумкову таблицю PASS/FAIL. Відповідай українською.
+~~~~
+
+18.
+
+~~~~text
+Створи docs/usage.md з інструкцією запуску проєкту.
+
+Опиши, як у VS Code відкрити Copilot Chat, вибрати сесію Local і агента build-engineer, запустити init.prompt.md та check.prompt.md. Вкажи назви команд /init і /check. Для /init покажи перевірений спосіб запуску через кнопку Run Prompt у файлі, щоб використати команду проєкту.
+
+Додай точні команди локальної збірки: .\ci.bat у PowerShell на Windows і ./ci.sh на Linux та macOS.
+
+Покажи запуск програми: .\dist\hello.exe на Windows або ./dist/hello на Linux та macOS. Для окремого запуску тестів вкажи ctest --test-dir build -C Release --output-on-failure.
+
+Зміни тільки docs/usage.md. Відповідай українською.
+~~~~
+
+## Помилки та виправлення
+
+- **CMake, CTest і MSVC не були доступні в терміналі.** Відкриття VS Code з x64 Native Tools Command Prompt додало їх до середовища; `Get-Command` підтвердив доступність, після чого конфігурація та збірка пройшли.
+- **Несумісні налаштування CRT у GoogleTest під MSVC.** Лінкер повідомив про конфлікт `MT_StaticRelease` і `MD_DynamicRelease`. Додавання `set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)` перед підключенням GoogleTest усунуло помилку; Release-збірка й тест пройшли.
+- **У навичках бракувало заголовків «Вхід» і «Вихід».** Їх додали до трьох `SKILL.md`, зберігши розділи «Перевірки»; повторний `/check` завершився успішно.
+
+Фінальний результат: усі 10 перевірок `/check` мають статус PASS, `BasicAddition.AddsTwoIntegers` пройшов.
