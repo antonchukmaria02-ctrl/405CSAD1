@@ -1,0 +1,20 @@
+digraph uart_tx {
+  rankdir=LR; bgcolor="#282a36"; pad=0.3; nodesep=0.8; ranksep=1.1; splines=true;
+  node [shape=circle, fixedsize=true, width=1.2, fontname="DejaVu Sans Mono", fontsize=11, style=filled, fillcolor="#44475a", fontcolor="#f8f8f2", color="#bd93f9", penwidth=2.0];
+  edge [fontname="DejaVu Sans Mono", fontsize=10, color="#6272a4", fontcolor="#8be9fd", arrowhead=vee, arrowsize=0.8, penwidth=1.4];
+  label="Граф переходів автомата uart_tx (передавач)"; labelloc=b; fontname="DejaVu Sans Mono Bold"; fontsize=14; fontcolor="#bd93f9";
+  rst [shape=point, width=0.14, color="#50fa7b", fillcolor="#50fa7b"];
+  IDLE  [label="S_IDLE\nTxD=1", shape=doublecircle, width=1.05];
+  START [label="S_START\nTxD=0"];
+  DATA  [label="S_DATA\nTxD=d[i]"];
+  STOP  [label="S_STOP\nTxD=1"];
+  rst -> IDLE [label=<rst>];
+  IDLE -> IDLE [label=<tx_start=0>];
+  IDLE -> START [label=<tx_start=1>];
+  START -> START [label=<t&lt;15>];
+  START -> DATA [label=<t=15>];
+  DATA -> DATA [label=<t=15, i&lt;7: i+1>];
+  DATA -> STOP [label=<t=15, i=7>];
+  STOP -> STOP [label=<t&lt;15>];
+  STOP -> IDLE [label=<t=15 / tx_done>, constraint=false];
+}

@@ -1,0 +1,15 @@
+../tb/tb_uart.vhd:176:9:@1218750ps:(report note): === TEST 1: Tx transmit (loopback TxD->RxD) ===
+../tb/tb_uart.vhd:150:17:@261281250ps:(report note): TEST1 OK  : 0xA1 -> TxD (mon 0xA1) -> RxD -> 0xA1
+../tb/tb_uart.vhd:150:17:@557031250ps:(report note): TEST1 OK  : 0x5E -> TxD (mon 0x5E) -> RxD -> 0x5E
+../tb/tb_uart.vhd:150:17:@852781250ps:(report note): TEST1 OK  : 0x00 -> TxD (mon 0x00) -> RxD -> 0x00
+../tb/tb_uart.vhd:150:17:@1148531250ps:(report note): TEST1 OK  : 0xFF -> TxD (mon 0xFF) -> RxD -> 0xFF
+../tb/tb_uart.vhd:150:17:@1444281250ps:(report note): TEST1 OK  : 0x39 -> TxD (mon 0x39) -> RxD -> 0x39
+../tb/tb_uart.vhd:183:9:@1479281250ps:(report note): === TEST 2: Rx receive from external device ===
+../tb/tb_uart.vhd:190:17:@1745697916660fs:(report note): TEST2 OK  : ext 0xC8 -> rx_data = 0xC8
+../tb/tb_uart.vhd:190:17:@2010114583320fs:(report note): TEST2 OK  : ext 0x37 -> rx_data = 0x37
+../tb/tb_uart.vhd:190:17:@2274531249980fs:(report note): TEST2 OK  : ext 0x92 -> rx_data = 0x92
+../tb/tb_uart.vhd:190:17:@2538947916640fs:(report note): TEST2 OK  : ext 0x4B -> rx_data = 0x4B
+../tb/tb_uart.vhd:201:9:@2541947916640fs:(report note): === TEST 3: frame with bad stop bit ===
+../tb/tb_uart.vhd:205:13:@2803364583300fs:(report note): TEST3 OK  : rx_frame_err asserted
+../tb/tb_uart.vhd:215:13:@2848365583300fs:(report note): === ALL TESTS PASSED ===
+simulation finished @2848465583300fs

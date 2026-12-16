@@ -1,0 +1,21 @@
+digraph uart_rx {
+  rankdir=LR; bgcolor="#282a36"; pad=0.3; nodesep=0.8; ranksep=1.1; splines=true;
+  node [shape=circle, fixedsize=true, width=1.2, fontname="DejaVu Sans Mono", fontsize=11, style=filled, fillcolor="#44475a", fontcolor="#f8f8f2", color="#ff79c6", penwidth=2.0];
+  edge [fontname="DejaVu Sans Mono", fontsize=10, color="#6272a4", fontcolor="#8be9fd", arrowhead=vee, arrowsize=0.8, penwidth=1.4];
+  label="Граф переходів автомата uart_rx (приймач)"; labelloc=b; fontname="DejaVu Sans Mono Bold"; fontsize=14; fontcolor="#ff79c6";
+  rst [shape=point, width=0.14, color="#50fa7b", fillcolor="#50fa7b"];
+  IDLE  [label="S_IDLE", shape=doublecircle, width=1.05];
+  START [label="S_START"];
+  DATA  [label="S_DATA"];
+  STOP  [label="S_STOP"];
+  rst -> IDLE [label=<rst>];
+  IDLE -> IDLE [label=<RxD=1>];
+  IDLE -> START [label=<спад RxD>];
+  START -> START [label=<t&lt;7>];
+  START -> IDLE [label=<t=7, RxD=1>, style=dashed, color="#ffb86c", fontcolor="#ffb86c"];
+  START -> DATA [label=<t=7, RxD=0>];
+  DATA -> DATA [label=<t=15: d[i]=RxD>];
+  DATA -> STOP [label=<t=15, i=7>];
+  STOP -> STOP [label=<t&lt;15>];
+  STOP -> IDLE [label=<t=15: RxD=1 → rx_valid,<br/>RxD=0 → rx_frame_err>, constraint=false];
+}
